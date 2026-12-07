@@ -1,5 +1,13 @@
 'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const {createHandler,validateLead}=require('../api/leads');
 const lead={name:'Cliente de teste',phone:'(61) 99999-0000',goal:'Aumentar as vendas',income:'Até R$ 10 mil',consent:true,site:'https://empresa.com.br/?token=private'};
+test('2027 video, events and consulting goals remain valid and reach the WhatsApp handoff',async()=>{
+ for(const goal of ['Produzir vídeos para minha marca','Organizar um evento','Receber consultoria estratégica']){
+  const r=await call(createHandler(),{...lead,goal});
+  assert.equal(r.status,200);
+  assert.equal(r.body.status,'manual');
+  assert.ok(new URL(r.body.whatsappUrl).searchParams.get('text').includes(goal));
+ }
+});
 async function call(h,body=lead){const out={};await h({method:'POST',body,headers:{origin:'https://miura.vercel.app',host:'miura.vercel.app','content-type':'application/json'}},{setHeader(){},status(c){out.status=c;return this},json(d){out.body=d;return this}});return out;}
 test('validates contact, consent, fields and strips site query',()=>{assert.equal(validateLead(lead).site,'https://empresa.com.br/');assert.equal(validateLead(lead).phone,'5561999990000');for(const bad of [{...lead,consent:false},{...lead,phone:'1'},{...lead,goal:'x'},{...lead,name:'ab\ncd'},{...lead,website:'spam'}])assert.throws(()=>validateLead(bad));});
 test('without integration, prepares correct WhatsApp and never reports delivered',async()=>{const r=await call(createHandler({send:()=>{throw new Error('Unexpected')}}));assert.equal(r.status,200);assert.equal(r.body.status,'manual');assert.ok(r.body.whatsappUrl.startsWith('https://wa.me/5561999704242?text='));assert.ok(decodeURIComponent(r.body.whatsappUrl).includes('Cliente de teste'));});

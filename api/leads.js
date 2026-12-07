@@ -1,7 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
 const TARGET='5561999704242';
-const goals=['Aumentar as vendas','Gerar leads qualificados','Reduzir custo por cliente','Melhorar meu site','Escalar a operação'];
+const goals=['Aumentar as vendas','Gerar leads qualificados','Reduzir custo por cliente','Melhorar meu site','Escalar a operação','Produzir vídeos para minha marca','Organizar um evento','Receber consultoria estratégica'];
 const incomes=['Até R$ 10 mil','R$ 10 mil a R$ 50 mil','R$ 50 mil a R$ 100 mil','R$ 100 mil a R$ 500 mil','Acima de R$ 500 mil'];
 function validateLead(data){
  if(!data||typeof data!=='object'||data.website)throw new Error('INVALID');

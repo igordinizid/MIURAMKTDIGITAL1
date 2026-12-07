@@ -102,3 +102,15 @@ Edite `public/styles.css` e `public/app.js`. O comando `npm run build` incorpora
 ## Leitura e relatórios parciais
 
 A auditoria interpreta HTML comprimido com gzip, deflate e Brotli, mantendo a validação de IPs públicos, HTTPS e o limite de 2 MiB para dados transferidos e descomprimidos. Uma resposta de erro não é analisada como se fosse o site. Quando a página recusa a conexão, o relatório mostra a resposta HTTP e o tempo observado, quando disponíveis, com todas as notas de SEO, acessibilidade e carregamento indisponíveis. Bloqueios externos podem exigir revisão pela hospedagem do site analisado; o código não contorna proteções.
+
+## Serviços e planos 2027
+
+O catálogo está em `public/catalog-2027.html`, com estilos em `public/catalog-2027.css` e interação em `public/catalog-2027.js`. O build os incorpora ao HTML principal. Os conteúdos e valores foram transcritos da apresentação de serviços e planos 2027 fornecida pela Miura. `data-source-page` identifica a página de origem das ofertas.
+
+- Growth: performance, automação, leads, marketplaces e sites (página 6); redes sociais Essencial, Performance e Domínio (7).
+- Studio: vídeos avulsos e seus nove valores (9), motion e identidade de programas (10), planos Start, Pro e Max (11).
+- Eventos: oito áreas de atuação (12–13), formatos, capacidades, taxas e custos externos (14); quatro opções de consultoria (15).
+- MIURA 360: composição, R$ 7.990/mês, contrato de seis meses, economia de R$ 1.280/mês e setup incluso (17). Condições gerais (19).
+- Método de cinco etapas (5) e conversa gratuita de 30 minutos, diagnóstico inicial em até sete dias e proposta sob medida (18). O diagnóstico completo com plano, de R$ 3.900, é um projeto de consultoria com escopo próprio.
+
+Os links de orçamento abrem o WhatsApp oficial com a frente ou o plano escolhido na mensagem; o visitante confirma o envio no WhatsApp. O formulário também aceita objetivos relacionados a vídeo, eventos e consultoria. A navegação por frentes funciona por clique e teclado; os planos podem ser comparados com deslize no celular. Movimentos respeitam a preferência de redução de animações e o controle de pausa do site.
