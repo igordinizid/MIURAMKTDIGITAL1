@@ -253,3 +253,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
  .m27-panel{animation:none}
  .m27-circuit *,.m27-timeline:after{animation:none!important}
 }
+
+/* MIURA MINIS storefronts */
+.nav-links{align-items:center}
+.minis-nav{color:#fff!important;border:1px solid #a63e47;border-radius:999px;padding:6px 11px;background:#510f19;font-weight:700;letter-spacing:.04em}
+.minis-section{padding-block:clamp(52px,8vw,110px);scroll-margin-top:74px}
+.minis-section h2{font-size:clamp(42px,7vw,92px);line-height:1;margin:16px 0;letter-spacing:-.055em}
+.minis-section h2 span{color:#aaaab4}
+.minis-intro{color:#c3c3cb;line-height:1.55;margin-bottom:26px}
+.minis-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.minis-store{--ink:#ffe653;display:grid;gap:18px;border-radius:20px;padding:clamp(18px,3vw,38px);color:#fff;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--ink) 12%,transparent),transparent 65%),#1a1a1d;border:1px solid #49494f;text-decoration:none;transition:transform .25s,border-color .25s}
+.minis-sh{--ink:#ff916f}.minis-tt{--ink:#71ebe7}
+.minis-top,.minis-buy{color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+.minis-top small{color:#bbbbc4;letter-spacing:.14em;font-size:10px}
+.minis-store strong{font-size:clamp(22px,2.3vw,34px);letter-spacing:-.04em}
+.minis-buy{border-top:1px solid #404046;padding-top:14px;font-weight:650}
+.minis-store:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.minis-store:hover{border-color:var(--ink);transform:translateY(-3px)}}
+@media(max-width:680px){.minis-stores{grid-template-columns:1fr}.minis-store{grid-template-columns:auto 1fr auto;align-items:center;gap:12px}.minis-top small{display:none}.minis-buy{border:0;padding:0;gap:5px;font-size:12px}}
+@media(max-width:380px){.minis-store{padding:15px 12px}.minis-store strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.minis-store{transition:none}.minis-store:hover{transform:none}}
