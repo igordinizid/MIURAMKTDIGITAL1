@@ -14,26 +14,26 @@ function validateLead(data){
  return {name,email,phone:phone.length<=11?'55'+phone:phone,goal:data.goal,income:data.income,site,consent:true};
 }
 const BOARD='6b1bf587896096b9bd53f250';
-async function registerCard(send,lead){
- const {TRELLO_API_KEY:key,TRELLO_TOKEN:token,TRELLO_LIST_ID:listId}=process.env;
+async function registerLead(send,lead){
+ const {TRELLO_API_KEY:key,TRELLO_TOKEN:token}=process.env;
  if(!key||!token)throw Error('CONFIG');
  const headers={Authorization:'OAuth oauth_consumer_key="'+key+'", oauth_token="'+token+'"','Content-Type':'application/json'};
  const options={headers,redirect:'error',signal:AbortSignal.timeout(11000)};
- const lists=await send('https://api.trello.com/1/boards/'+BOARD+'/lists?filter=open&fields=name',options);
- if(!lists.ok)throw Error('BOARD');
- const matches=(await lists.json()).filter(l=>listId?l.id===listId:
-  ['leads para responder','entrada de leads leads para responder','entrada de leads para responder'].includes(l.name.toLowerCase().replace(/[^a-z]+/g,' ').trim()));
- if(matches.length!==1||!matches[0].id)throw Error('LIST');
- const idList=matches[0].id;
+ const cardId='6b1c6a3805d1b5c85063c5f4';
+ const endpoint='https://api.trello.com/1/cards/'+cardId;
+ const check=await send(endpoint+'?fields=idBoard,idList,closed',options);
+ const target=check.ok&&await check.json();
+ if(target.closed!==false||target.idBoard!==BOARD||target.idList!=='6b1bfea8917e1b3e19f4c5a8')throw Error('DESTINATION');
  const desc=[
+  'Novo lead: '+lead.name.replace(/[@*_`<>\[\]]/g,' '),
   '[Abrir conversa no WhatsApp](https://wa.me/'+lead.phone+')',
   'Telefone: +'+lead.phone,'E-mail: '+lead.email,
   'Objetivo: '+lead.goal,'Faturamento médio: '+lead.income,
   'Site: '+lead.site,'Origem: formulário MIURA • Contato autorizado'
  ].join('\n\n');
- const response=await send('https://api.trello.com/1/cards',{...options,method:'POST',body:JSON.stringify({idList,name:lead.name,desc,pos:'top'})});
- const card=response.ok&&await response.json();
- if(!card.id||card.idList!==idList)throw Error('CARD');
+ const response=await send(endpoint+'/actions/comments',{...options,method:'POST',body:JSON.stringify({text:desc})});
+ const action=response.ok&&await response.json();
+ if(!action.id||action.data?.card?.id!==cardId)throw Error('COMMENT');
  return true;
 }
 function createHandler({send=fetch}={}){return async(req,res)=>{
@@ -47,7 +47,7 @@ function createHandler({send=fetch}={}){return async(req,res)=>{
  const fallback='https://wa.me/'+TARGET+'?text='+encodeURIComponent(message);
  const webhook=process.env.LEADS_WEBHOOK_URL;
  const metaReady=['WHATSAPP_ACCESS_TOKEN','WHATSAPP_PHONE_NUMBER_ID','WHATSAPP_TEMPLATE_NAME','WHATSAPP_GRAPH_VERSION'].every(k=>process.env[k]);
- const trello=Boolean(process.env.TRELLO_API_KEY||process.env.TRELLO_TOKEN||process.env.TRELLO_LIST_ID);
+ const trello=Boolean(process.env.TRELLO_API_KEY||process.env.TRELLO_TOKEN);
  if(!webhook&&!metaReady&&!trello)return res.status(200).json({status:'manual',whatsappUrl:fallback});
  async function notify(){
  try{
@@ -66,7 +66,7 @@ function createHandler({send=fetch}={}){return async(req,res)=>{
  }catch{return false;}
  }
  const [saved,notified]=await Promise.all([
-  trello?registerCard(send,data).catch(()=>{console.error('MIURA: Trello não confirmou o cartão. Confira lista e autorização.');return false;}):false,
+  trello?registerLead(send,data).catch(()=>{console.error('MIURA: Trello não confirmou o comentário. Confira lista e autorização.');return false;}):false,
   webhook||metaReady?notify():false
  ]);
  if(saved||notified){
