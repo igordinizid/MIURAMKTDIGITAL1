@@ -14,15 +14,21 @@ function validateLead(data){
  return {name,email,phone:phone.length<=11?'55'+phone:phone,goal:data.goal,income:data.income,site,consent:true};
 }
 const BOARD='6b1bf587896096b9bd53f250';
+async function trelloResponse(response,stage){
+ if(response.ok)return response.json();
+ const hint=(await response.text().catch(()=>'' )).trim().toLowerCase();
+ const category=['invalid key','invalid token','unauthorized card permission requested','invalid app token'].includes(hint)?':'+hint:'';
+ throw Error(stage+':'+response.status+category);
+}
 async function registerLead(send,lead){
- const {TRELLO_API_KEY:key,TRELLO_TOKEN:token}=process.env;
+ const key=process.env.TRELLO_API_KEY?.trim(),token=process.env.TRELLO_TOKEN?.trim();
  if(!key||!token)throw Error('CONFIG');
  const headers={Authorization:'OAuth oauth_consumer_key="'+key+'", oauth_token="'+token+'"','Content-Type':'application/json'};
  const options={headers,redirect:'error',signal:AbortSignal.timeout(11000)};
  const cardId='6b1c6a3805d1b5c85063c5f4';
  const endpoint='https://api.trello.com/1/cards/'+cardId;
  const check=await send(endpoint+'?fields=idBoard,idList,closed',options);
- const target=check.ok&&await check.json();
+ const target=await trelloResponse(check,'READ');
  if(target.closed!==false||target.idBoard!==BOARD||target.idList!=='6b1bfea8917e1b3e19f4c5a8')throw Error('DESTINATION');
  const desc=[
   'Novo lead: '+lead.name.replace(/[@*_`<>\[\]]/g,' '),
@@ -32,7 +38,7 @@ async function registerLead(send,lead){
   'Site: '+lead.site,'Origem: formulário MIURA • Contato autorizado'
  ].join('\n\n');
  const response=await send(endpoint+'/actions/comments',{...options,method:'POST',body:JSON.stringify({text:desc})});
- const action=response.ok&&await response.json();
+ const action=await trelloResponse(response,'WRITE');
  if(!action.id||action.data?.card?.id!==cardId)throw Error('COMMENT');
  return true;
 }
@@ -66,7 +72,7 @@ function createHandler({send=fetch}={}){return async(req,res)=>{
  }catch{return false;}
  }
  const [saved,notified]=await Promise.all([
-  trello?registerLead(send,data).catch(()=>{console.error('MIURA: Trello não confirmou o comentário. Confira lista e autorização.');return false;}):false,
+  trello?registerLead(send,data).catch(err=>{const safe=/^(CONFIG|DESTINATION|COMMENT|(READ|WRITE):\d{3}(:(invalid key|invalid token|unauthorized card permission requested|invalid app token))?)$/.test(err.message)?err.message:'NETWORK';console.error('MIURA Trello: '+safe);return false;}):false,
   webhook||metaReady?notify():false
  ]);
  if(saved||notified){
