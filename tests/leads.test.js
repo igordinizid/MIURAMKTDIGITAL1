@@ -19,19 +19,21 @@ test('Trello: contato, lista certa, confirmação e falha segura',async()=>{
  Object.assign(process.env,config);
  try{
   const requests=[];
+  const cardId='6b1c6a3805d1b5c85063c5f4';
+  const target={idBoard:'6b1bf587896096b9bd53f250',idList:'6b1bfea8917e1b3e19f4c5a8',closed:false};
   const handler=createHandler({send:async(url,opts)=>{
    requests.push({url,opts});
-   return {ok:true,json:async()=>url.endsWith('/cards')?{id:'new',idList:'right'}:[{id:'wrong',name:'Fechados'},{id:'right',name:'📥 Leads para responder'}]};
+   return {ok:true,json:async()=>url.endsWith('/comments')?{id:'new',data:{card:{id:cardId}}}:target};
   }});
   assert.equal((await call(handler,{...lead,email:'invalido'})).status,400);
   assert.equal((await call(handler)).body.status,'accepted');
   assert.equal(requests.length,2);
   const card=JSON.parse(requests[1].opts.body);
-  assert.equal(card.idList,'right');assert.equal(card.name,lead.name);
-  for(const value of ['https://wa.me/5561999990000',lead.email,lead.goal,lead.income])assert.ok(card.desc.includes(value));
-  assert.ok(!card.desc.includes('private'));
-  process.env.TRELLO_LIST_ID='unrelated';
+  assert.equal(requests[1].url,'https://api.trello.com/1/cards/'+cardId+'/actions/comments');assert.ok(card.text.includes(lead.name));
+  for(const value of ['https://wa.me/5561999990000',lead.email,lead.goal,lead.income])assert.ok(card.text.includes(value));
+  assert.ok(!card.text.includes('private'));
+  target.idList='unrelated';
   assert.equal((await call(handler)).body.status,'manual');
   assert.equal(requests.length,3);
- }finally{for(const k of [...Object.keys(config),'TRELLO_LIST_ID'])delete process.env[k];}
+ }finally{for(const k of Object.keys(config))delete process.env[k];}
 });
