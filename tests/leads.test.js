@@ -1,5 +1,5 @@
 'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const {createHandler,validateLead}=require('../api/leads');
-const lead={name:'Cliente de teste',phone:'(61) 99999-0000',goal:'Aumentar as vendas',income:'Até R$ 10 mil',consent:true,site:'https://empresa.com.br/?token=private'};
+const lead={email:'contato@example.com',name:'Cliente de teste',phone:'(61) 99999-0000',goal:'Aumentar as vendas',income:'Até R$ 10 mil',consent:true,site:'https://empresa.com.br/?token=private'};
 test('2027 video, events and consulting goals remain valid and reach the WhatsApp handoff',async()=>{
  for(const goal of ['Produzir vídeos para minha marca','Organizar um evento','Receber consultoria estratégica']){
   const r=await call(createHandler(),{...lead,goal});
@@ -14,3 +14,24 @@ test('without integration, prepares correct WhatsApp and never reports delivered
 test('webhook receives complete lead and correct Igor recipient',async()=>{process.env.LEADS_WEBHOOK_URL='https://hooks.empresa.com/test';try{const r=await call(createHandler({send:async(url,options)=>{const p=JSON.parse(options.body);assert.equal(p.recipient,'5561999704242');assert.equal(p.lead.goal,lead.goal);assert.ok(p.message.includes(lead.name));return {ok:true};}}));assert.equal(r.body.status,'accepted');}finally{delete process.env.LEADS_WEBHOOK_URL;}});
 test('provider failures expose manual contact without fake success',async()=>{process.env.LEADS_WEBHOOK_URL='https://hooks.empresa.com/test';try{const r=await call(createHandler({send:async()=>({ok:false,status:500})}));assert.equal(r.status,502);assert.equal(r.body.status,'manual');assert.ok(r.body.whatsappUrl);}finally{delete process.env.LEADS_WEBHOOK_URL;}});
 test('approved Meta template uses five parameters and checks acceptance',async()=>{const config={WHATSAPP_ACCESS_TOKEN:'TEST',WHATSAPP_PHONE_NUMBER_ID:'1234',WHATSAPP_TEMPLATE_NAME:'novo_lead_miura',WHATSAPP_GRAPH_VERSION:'v23.0'};Object.assign(process.env,config);try{const r=await call(createHandler({send:async(url,opts)=>{assert.equal(url,'https://graph.facebook.com/v23.0/1234/messages');const p=JSON.parse(opts.body);assert.equal(p.to,'5561999704242');assert.equal(p.template.components[0].parameters.length,5);return {ok:true,json:async()=>({messages:[{id:'TEST_ID'}]})};}}));assert.equal(r.body.status,'accepted');}finally{for(const key of Object.keys(config))delete process.env[key];}});
+test('Trello: contato, lista certa, confirmação e falha segura',async()=>{
+ const config={TRELLO_API_KEY:'testkey',TRELLO_TOKEN:'testtoken'};
+ Object.assign(process.env,config);
+ try{
+  const requests=[];
+  const handler=createHandler({send:async(url,opts)=>{
+   requests.push({url,opts});
+   return {ok:true,json:async()=>url.endsWith('/cards')?{id:'new',idList:'right'}:[{id:'wrong',name:'Fechados'},{id:'right',name:'📥 Leads para responder'}]};
+  }});
+  assert.equal((await call(handler,{...lead,email:'invalido'})).status,400);
+  assert.equal((await call(handler)).body.status,'accepted');
+  assert.equal(requests.length,2);
+  const card=JSON.parse(requests[1].opts.body);
+  assert.equal(card.idList,'right');assert.equal(card.name,lead.name);
+  for(const value of ['https://wa.me/5561999990000',lead.email,lead.goal,lead.income])assert.ok(card.desc.includes(value));
+  assert.ok(!card.desc.includes('private'));
+  process.env.TRELLO_LIST_ID='unrelated';
+  assert.equal((await call(handler)).body.status,'manual');
+  assert.equal(requests.length,3);
+ }finally{for(const k of [...Object.keys(config),'TRELLO_LIST_ID'])delete process.env[k];}
+});

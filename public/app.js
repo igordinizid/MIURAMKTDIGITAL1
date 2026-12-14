@@ -113,8 +113,8 @@ $('#lead-form').addEventListener('submit',async(event)=>{
  const phone=data.phone.replace(/\D/g,'');
  if(!/^(?:55)?\d{10,11}$/.test(phone)){$('#phone').setCustomValidity('Informe um WhatsApp válido com DDD.');$('#phone').reportValidity();return;}
  if(data.website)return;
- const payload={name:data.name.trim(),phone:data.phone,goal:data.goal,income:data.income,consent:data.consent==='on',site:auditedUrl,website:data.website||''};
- const message=['Olá, Miura! Tenho interesse nos serviços de marketing digital.','Cliente: '+payload.name,'WhatsApp: '+payload.phone,'Maior objetivo: '+payload.goal,'Faturamento médio: '+payload.income,...(auditedUrl?['Site: '+auditedUrl]:[]),'Autorizo o contato da equipe.'].join('\n');
+ const payload={name:data.name.trim(),phone:data.phone,email:data.email.trim(),goal:data.goal,income:data.income,consent:data.consent==='on',site:auditedUrl,website:data.website||''};
+ const message=['Olá, Miura! Tenho interesse nos serviços de marketing digital.','Cliente: '+payload.name,'WhatsApp: '+payload.phone,'E-mail: '+payload.email,'Maior objetivo: '+payload.goal,'Faturamento médio: '+payload.income,...(auditedUrl?['Site: '+auditedUrl]:[]),'Autorizo o contato da equipe.'].join('\n');
  const fallback=$('#lead-whatsapp');fallback.href=contactUrl+'?text='+encodeURIComponent(message);fallback.hidden=true;
  const submit=form.querySelector('[type=submit]');leadBusy=true;submit.disabled=true;submit.textContent='Encaminhando sua ficha…';$('#lead-status').textContent='Aguarde enquanto preparamos seu contato.';
  try{
