@@ -34,9 +34,9 @@ module.exports = function home() {
           <p class="mh-deck">Conectamos estratégia, criação e tecnologia para transformar a atenção que sua marca recebe em oportunidades de negócio.</p>
           <div class="mh-actions"><a class="mh-action mh-action--red" href="/diagnostico">Analisar meu site grátis ${arrow}</a><a class="mh-action mh-action--line" href="/servicos">Explorar serviços ${upRight}</a></div>
         </div>
-        <div class="mh-art" data-network="hero" aria-hidden="true">
+        <div class="mh-art">
           <span class="mh-art-heading"><i></i> CAMPO DE CONEXÕES</span>
-          <svg class="mh-wire-fallback" width="510" height="390" viewBox="0 0 510 390" fill="none" aria-hidden="true"><g transform="translate(255 195) rotate(-22)">${Array.from({length:26},(_,i)=>`<ellipse cx="${(i-13)*2.15}" cy="0" rx="${165-Math.abs(i-13)*2}" ry="${77+i*1.4}" transform="rotate(${(i-10)*2})" stroke="${i%7===0?'#e87364':'#aa342f'}" stroke-opacity=".65" stroke-width=".9"/>`).join('')}</g></svg>
+          <figure class="ap-emblem" data-m-emblem role="img" aria-label="O M da Miura, em prata e vermelho, gira em três dimensões."><img class="ap-reserve" src="/assets/miura-symbol.png" width="620" height="330" alt=""></figure>
           <span class="mh-art-foot"><i></i> FIG. 01 <b>/</b> REDE MIURA</span>
         </div>
       </div>

@@ -15,6 +15,17 @@
   document.addEventListener('click',e=>{if(!panel.hidden&&!e.target.closest('.f-header'))toggle(false)});
   document.querySelector('.f-header').addEventListener('focusout',e=>{if(!panel.hidden&&e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget)) {panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','Abrir menu')}});
  }
+ const modal=document.getElementById('tiktok-opcoes');
+ if(modal && typeof modal.showModal==='function'){
+   for(const link of document.querySelectorAll('[data-tiktok]')){
+     link.setAttribute('href','#tiktok-opcoes');link.removeAttribute('target');
+     link.setAttribute('aria-controls',modal.id);link.setAttribute('aria-haspopup','dialog');
+     link.addEventListener('click',e=>{e.preventDefault();if(!modal.open)modal.showModal();});
+   }
+   modal.querySelector('.ap-close').addEventListener('click',()=>modal.close());
+   modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
+ }
  const market=document.querySelector('[data-market-destination]');
  if(market){
    const timer=setTimeout(()=>location.replace(market.href),1250);

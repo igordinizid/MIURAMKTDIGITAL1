@@ -1,0 +1,34 @@
+/* Technical plates are decorative: color and motion communicate no required data. */
+.plate-art{position:relative;isolation:isolate;min-width:0;width:100%;max-width:660px;margin:0;align-self:center;color:#ae5556}
+.plate-art::before{content:"";position:absolute;inset:9% 4% 8%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(167,38,53,.11),transparent 67%)}
+.plate-art>svg{display:block;width:100%;height:auto;aspect-ratio:500/234;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
+.plate-art figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.48rem .1rem 0;margin:0;border-top:1px solid #39353b;color:#b5afb1;font:500 clamp(.57rem,.69vw,.67rem)/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.plate-art figcaption span:first-child{color:#b09294;white-space:nowrap}
+.plate-art figcaption i{display:inline-block;vertical-align:middle;width:14px;height:1px;margin:0 .25rem;background:#e66b65}
+.plate-art figcaption span:last-child{text-align:end}
+.plate-art .plate-label{font:5.9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.1px;fill:#b89e9e;stroke:none}
+.plate-art .plate-register{stroke:#514448;stroke-width:.7}
+.plate-art .plate-callout{stroke:#7a646a;stroke-width:.7;fill:none}
+.plate-art .plate-skin{fill:#1d1a20;stroke:none}
+.plate-art .plate-veil{stroke:#75565b;fill:#1f1c235e;stroke-width:.8}
+.plate-art .plate-wire{stroke:#c29a99;stroke-width:.93}
+.plate-art .plate-rim,.plate-art .plate-laser{stroke:#f79182;stroke-width:1.45}
+.plate-art .plate-fiber{stroke:#ae5357;stroke-width:.8}
+.plate-art .plate-gridwire,.plate-art .plate-thread{stroke:#917074;stroke-width:.65;opacity:.7}
+.plate-art .plate-braid-0{stroke:#ed9382}.plate-art .plate-braid-1{stroke:#c0a6aa}.plate-art .plate-braid-2{stroke:#ad4c52}
+.plate-art .plate-ring{stroke:#dda19d;stroke-width:.8;fill:#35252a}
+.plate-art .plate-hot{fill:#ffd6bf;stroke:#d46b65;stroke-width:.7}
+.plate-art .plate-foil{stroke:#ae787c;stroke-width:1}
+.plate-art .plate-contour{stroke:#c07776;stroke-width:.93}
+.plate-art .plate-scanglass{stroke:#f39a87;stroke-width:1.35}
+.plate-art .plate-axis{stroke:#735658;stroke-width:.75;stroke-dasharray:3 3}
+.plate-art .plate-runner{stroke-width:1.6;stroke-dasharray:8 92;opacity:.9}
+@media(min-width:670px) and (prefers-reduced-motion:no-preference){
+ html:not([data-motion="paused"]):not(.motion-paused) .plate-art .plate-runner{animation:plate-travel 6.4s linear infinite;animation-delay:var(--plate-delay,0s)}
+ html:not([data-motion="paused"]):not(.motion-paused) .plate-art .plate-scanner{animation:plate-scan 6s ease-in-out infinite alternate}
+ html:not([data-motion="paused"]):not(.motion-paused) .plate-art .plate-drift{animation:plate-lift 7s ease-in-out infinite alternate}
+}
+@keyframes plate-travel{to{stroke-dashoffset:-100}}
+@keyframes plate-scan{from{transform:translate(-16px,-3.8px)}to{transform:translate(19px,4.6px)}}
+@keyframes plate-lift{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(max-width:669px){.plate-art{max-width:530px}.plate-art .plate-label{display:none}.plate-art figcaption{font-size:.58rem}.plate-art .plate-registration{opacity:.65}}

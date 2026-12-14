@@ -1,0 +1,3 @@
+.wirecar{display:grid;place-items:center;width:100%;height:100%;min-width:0;position:relative;isolation:isolate;overflow:hidden}
+.wirecar-svg{width:100%;height:100%;max-height:100%;display:block;overflow:visible}
+.mini-stage>.wirecar{position:absolute;inset:0;z-index:1}

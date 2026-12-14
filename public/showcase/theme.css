@@ -1,0 +1,16 @@
+/* Only the art planes are changed; typography, elements, spacing and CTAs remain as deployed. */
+.f-body .f-home {position:relative;z-index:1}
+.f-home .mh-home {background:transparent}
+.f-home .mh-hero {background:radial-gradient(ellipse at 80% 47%,#512b2d33 0,transparent 53%)}
+.f-home .mh-art .ap-emblem[data-m-emblem] {position:absolute;inset:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;margin:0}
+.f-home .mh-art-heading,.f-home .mh-art-foot {z-index:3}
+.f-footer {z-index:1}
+.ap-dialog{color:#f7f2f2;background:#1b191d;border:1px solid #705054;border-radius:18px;box-shadow:0 20px 75px #0009;max-width:min(500px,calc(100vw - 28px));padding:clamp(22px,4vw,40px)}
+.ap-dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+.ap-dialog h2{font-size:clamp(27px,4vw,40px);line-height:1.03;letter-spacing:-.045em;margin:16px 0}
+.ap-dialog p{font-size:1rem;line-height:1.55;color:#c3bbbf}.ap-dialog .ap-overline{font:600 11px/1.5 ui-monospace,monospace;color:#e7989c;letter-spacing:.13em}
+.ap-dialog .ap-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.ap-dialog .ap-buttons a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid #ffffff40;border-radius:99px;font-size:14px;font-weight:600}
+.ap-dialog .ap-buttons .ap-red{background:#990000;border-color:#bd353b}.ap-dialog .ap-close{position:absolute;right:13px;top:13px;display:grid;place-items:center;width:36px;height:36px;color:#fff;border:1px solid #ffffff33;border-radius:50%;background:#272529;font-size:22px}
+
+.f-body main{position:relative;z-index:1}.f-body[data-page="miura-minis"]{background:#0e0e11}.f-body[data-page="miura-minis"] main{background:transparent}.ap-dialog .ap-buttons a{text-decoration:none}

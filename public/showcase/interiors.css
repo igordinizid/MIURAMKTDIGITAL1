@@ -1,0 +1,17 @@
+/* Keep section headings and their identity graphics together at every width. */
+.ap-inner-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.85fr);
+  align-items: center;
+  gap: clamp(18px,4vw,74px);
+  margin-bottom: clamp(32px,5.5vw,80px);
+}
+.journey-page .ap-inner-head :is(.j-intro,.m27-section-heading) { margin: 0; padding: 0; }
+.ap-inner-visual { min-width: 0; align-self: center; }
+.journey-page:has(.ap-inner-visual) { position: relative; background: transparent; }
+.journey-page:has(.ap-inner-visual) .j-wrap { padding-top: clamp(35px,5.5vw,80px); }
+.journey-page .j-contact-grid:has(.ap-inner-visual) { align-items: center; }
+@media (max-width:760px) {
+  .ap-inner-head { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .ap-inner-head .ap-inner-visual { width:100%; max-width:520px; justify-self:center; }
+}

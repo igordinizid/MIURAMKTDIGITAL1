@@ -1,0 +1,7 @@
+/* Works inside a legacy hero as well as a new interior; no page-wide overrides. */
+.ap-emblem[data-m-emblem]{position:relative;isolation:isolate;display:block;min-width:0;margin:0;width:100%;height:auto;aspect-ratio:1.62;align-self:center;overflow:hidden;pointer-events:none}
+.ap-emblem[data-m-emblem] .ap-reserve,.ap-emblem[data-m-emblem]:has(canvas) .ap-reserve{display:block;position:absolute;inset:12% 14%;width:72%;height:76%;object-fit:contain;z-index:1;opacity:1}
+.ap-emblem[data-m-emblem].m-ready .ap-reserve{display:none}
+.ap-emblem[data-m-emblem] canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ap-emblem[data-emblem-travel]{aspect-ratio:1.66}
+@media(max-width:760px){.ap-emblem[data-m-emblem]{width:100%;max-width:530px;aspect-ratio:1.88;margin-inline:auto}}
