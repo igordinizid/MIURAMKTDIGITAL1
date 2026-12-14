@@ -42,6 +42,12 @@ O tempo de primeira resposta é observado da função ao site, incluindo DNS e r
 
 Para adicionar **LCP, FCP, TBT, CLS, Speed Index e as notas Lighthouse**, crie e habilite a chave de PageSpeed Insights e configure `PAGESPEED_API_KEY` em **Vercel → Settings → Environment Variables**. Depois faça Redeploy. Nunca coloque essa chave em `public/`. Se o Google falhar, a análise HTML continua disponível quando o site permitir a leitura. Não existem links externos de PageSpeed na interface do cliente. Sites protegidos, indisponíveis ou que bloqueiam a leitura ainda podem impedir a análise; nesses casos a interface não inventa resultados.
 
+## Cartões de leads no Trello
+
+Em produção, configure `TRELLO_API_KEY` e `TRELLO_TOKEN` no servidor da Vercel. O token deve permitir leitura e escrita no quadro da Miura. Após alterar as variáveis, republique o projeto.
+
+Cada cadastro cria um cartão **Lead - Nome** na lista **ENTRADA DE LEADS**, logo abaixo do cartão **Leads Para Responder**. O link clicável do WhatsApp, telefone, e-mail, objetivo, faturamento, site e origem ficam na descrição. A integração usa os IDs da lista e da capa: se a capa for arquivada ou movida para outra lista, o envio ao Trello falha sem criar cartão em outro lugar.
+
 ## Envio da ficha pelo WhatsApp
 
 Sem integração, o formulário abre uma mensagem pronta para **+55 61 99970-4242**. O visitante precisa tocar em **enviar** no próprio WhatsApp. Se a abertura não ocorrer, há um botão explícito para enviar a ficha. O site não afirma que uma mensagem foi entregue automaticamente.
