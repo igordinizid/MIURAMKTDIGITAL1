@@ -1,38 +1,24 @@
-# MIURA MKT DIGITAL — versão 3.0.4
+# MIURA Marketing Digital — site e funil comercial
 
-Projeto completo para substituir o site na Vercel. A logo oficial com fundo transparente está incorporada no HTML, para não depender do carregamento de um arquivo separado.
+Site de produção: https://www.miuramktdigital.com.br. Nove páginas públicas em português, com diagnóstico, catálogo de serviços, simulador, cadastro integrado ao Trello e lojas MIURA MINIS. A identidade usa a marca original e uma malha de filamentos gerada no navegador, com controle de movimento e alternativa para quem prefere movimento reduzido.
 
-## Publicar no projeto que já usa seu domínio
+## Publicação na Vercel
 
-1. Extraia o ZIP. A raiz deve conter `package.json`, `package-lock.json`, `vercel.json`, `api/`, `lib/` e `public/`.
-2. Substitua os arquivos do repositório conectado ao seu projeto Vercel por estes arquivos e envie as alterações.
-3. No projeto Vercel, use **Framework Preset: Other**, **Root Directory: em branco se os arquivos estiverem na raiz do repositório**, **Output Directory: public**, **Install Command: npm ci**, **Build Command: npm run build**. O `vercel.json` já define framework, instalação, verificação e saída.
-4. Publique a nova revisão com esses arquivos. Mantenha o domínio `www.miuramktdigital.com.br` associado ao projeto existente. Reimplantar uma revisão antiga não inclui as alterações do ZIP novo.
+Use o projeto **miura-mkt-digital/miura-diagnostico-10-10**, raiz do repositório, preset Other, Node 22, instalação `npm ci`, build `npm run build` e saída `dist`. A pasta de saída é gerada, e as funções serverless ficam em `api/`. Não envie tokens ao repositório. Mantém os mesmos endpoints de diagnóstico e cadastro. Publicar a branch `main` aciona o deploy no projeto.
 
-Não publique somente `index.html`: as funções `api/audit.js` e `api/leads.js` são necessárias. Não envie `node_modules` nem `.env` ao repositório. Não é necessário criar um novo projeto para atualizar seu site.
+## Funil e métricas
 
-## Erro: api/audit.js não corresponde a nenhuma função
+As páginas principais são /, /quem-somos, /diagnostico, /servicos, /resultados, /metodo, /avaliacoes, /miura-minis e /contato. Links antigos com fragmentos na home são encaminhados para páginas novas. /cadastro-recebido recebe o visitante após aceitação da ficha; cada saída para marketplace tem sua própria rota. Veja o [guia de medição e painel](scripts/funnel/analytics.md).
 
-Os arquivos precisam manter os caminhos originais. `audit.js` deve estar em `api/audit.js`, e `leads.js` em `api/leads.js`. As bibliotecas devem ficar em `lib/`, a página em `public/`, a verificação em `scripts/` e os testes em `tests/`. Enviar todos esses arquivos soltos para a raiz perde a estrutura e impede a publicação.
+## Desenvolvimento
 
+```sh
+npm ci
+npm test
+npm run check
+```
 
-Essa mensagem significa que a Vercel leu a configuração de `functions`, mas não encontrou a função correspondente entre os arquivos reconhecidos naquela publicação. O ZIP inclui as duas funções. Confira o conteúdo da revisão enviada e a pasta escolhida como Root Directory.
-
-- No GitHub, envie os ARQUIVOS EXTRAÍDOS e suas pastas; colocar apenas o ZIP no repositório não disponibiliza as funções.
-- A pasta que contém `vercel.json` e `package.json` precisa conter também `api/audit.js`, `api/leads.js`, `lib/`, `scripts/` e `public/`.
-- Se os arquivos estão direto no repositório, mantenha Root Directory em branco. Se colocou tudo em uma subpasta, selecione essa subpasta inteira.
-- Root Directory e Output Directory são configurações diferentes. `public` é a saída estática; não deve ser a raiz do projeto porque as funções ficam em `api/`, ao lado dela.
-- Use o projeto de HTML + Node.js deste ZIP com Framework Other. A configuração agora força `framework: null` para evitar usar um preset de outro framework. Se estiver usando v0 para gerar um projeto Next.js, esses endpoints precisam ser adaptados ao framework; este pacote não deve ser mesclado como páginas Next.js.
-- Preserve as entradas de `functions`: apagá-las não recupera APIs que não foram enviadas.
-
-O comando `npm run build` verifica a presença dos arquivos, os handlers e suas dependências. É uma verificação local; o resultado final da publicação precisa ser confirmado nos registros da Vercel.
-
-## Contatos já configurados
-
-- WhatsApp: +55 61 99970-4242.
-- E-mail: atendimento.miuramktdigital@gmail.com.
-- Instagram: https://www.instagram.com/miura.mktdigital/.
-- TikTok: falta informar o perfil oficial. Até lá, o link convida a pedir o perfil pelo WhatsApp. Preencha `tiktokUrl` em `public/config.js` com o link exato.
+O build gera páginas HTML independentes, sitemap e robots. Edite o shell em `scripts/funnel/shell.cjs`, as páginas em `scripts/funnel/pages.cjs`, a home em `scripts/funnel/home.cjs` e a medição e animação em `public/funnel/`. `scripts/funnel/landing.html` conserva os blocos usados pelo formulário, lojas, calculadora e diagnóstico. O catálogo de planos é mantido em `public/catalog-2027.html`. O HTML de página única da versão anterior não é copiado para produção.
 
 ## Análise gratuita real
 
@@ -78,40 +64,13 @@ A conta/provedor deve estar autorizado a notificar o destinatário informado; ap
 
 Após configurar, faça Redeploy e um teste controlado. O retorno `accepted` significa aceitação pelo provedor, não confirmação de entrega; a confirmação depende dos eventos de entrega do provedor. Se houver falha, o formulário oferece envio manual. Nunca cole tokens em conversa nem inclua tokens no frontend. Se ambos estiverem configurados, o webhook tem preferência.
 
-## Visual e acessibilidade
-
-13 serviços agrupados em quatro categorias que abrem ao toque, navegação móvel, ícones de contato no rodapé após o formulário, botão flutuante de WhatsApp, fundo com linhas vermelhas e pulsos, símbolo oficial com órbitas, movimentos suaves associados à rolagem. Os movimentos respeitam `prefers-reduced-motion` e podem ser pausados. A calculadora usa o cenário ilustrativo investimento × 4; não é previsão garantida. Não são usados cases de vendas não comprovados.
-
-## Avaliações no Google
-
-O menu “Avaliações” leva à seção no rodapé, depois dos canais de contato. O texto é “Veja o que os clientes falam da Miura Marketing Digital no Google.” O botão “Ver avaliações” abre o perfil público verificado da Miura: https://www.google.com/maps?cid=4595427987577207652. O link “Avaliar a Miura” mantém o endereço fornecido para escrever uma avaliação: https://g.page/r/CWR7bTZoPcY_ECE/review. Ambos abrem em outra aba. O símbolo colorido do Google é servido pelo próprio site em `public/assets/google-g.png`, obtido de https://developers.google.com/static/identity/images/g-logo.png. Não são exibidas notas ou contagens de avaliações sem uma fonte verificada.
-
-## Verificação local
-
-Node.js 22:
-
-```sh
-npm ci
-npm run build
-npm run check
-npm test
-```
-
-Os testes usam respostas controladas e não enviam mensagens reais. O pacote foi verificado localmente; a publicação e as integrações precisam ser conferidas no seu projeto Vercel. A imagem de prévia é ilustrativa e pode apresentar diferenças de tipografia e enquadramento.
-
-A página contém a marca, os estilos e os scripts. Para análise real, publique o projeto completo com `api/` e `lib/`; colar apenas HTML não publica funções de servidor.
-
-## Editar a interface
-
-Edite `public/styles.css` e `public/app.js`. O comando `npm run build` incorpora esses arquivos e `public/config.js` à página, preservando a logo oficial. A interface usa ícones de marcas do Simple Icons 13.21.0 e ícones de interface do Lucide, incorporados no código, sem dependência de um CDN. As categorias de serviços são operadas por botões com `aria-expanded` e mantêm apenas um grupo aberto por vez.
-
 ## Leitura e relatórios parciais
 
 A auditoria interpreta HTML comprimido com gzip, deflate e Brotli, mantendo a validação de IPs públicos, HTTPS e o limite de 2 MiB para dados transferidos e descomprimidos. Uma resposta de erro não é analisada como se fosse o site. Quando a página recusa a conexão, o relatório mostra a resposta HTTP e o tempo observado, quando disponíveis, com todas as notas de SEO, acessibilidade e carregamento indisponíveis. Bloqueios externos podem exigir revisão pela hospedagem do site analisado; o código não contorna proteções.
 
 ## Serviços e planos 2027
 
-O catálogo está em `public/catalog-2027.html`, com estilos em `public/catalog-2027.css` e interação em `public/catalog-2027.js`. O build os incorpora ao HTML principal. Os conteúdos e valores foram transcritos da apresentação de serviços e planos 2027 fornecida pela Miura. `data-source-page` identifica a página de origem das ofertas.
+O catálogo está em `public/catalog-2027.html`, com estilos em `public/catalog-2027.css` e interação em `public/catalog-2027.js`. O build monta o catálogo na página /servicos. Os conteúdos e valores foram transcritos da apresentação de serviços e planos 2027 fornecida pela Miura. `data-source-page` identifica a página de origem das ofertas.
 
 - Growth: performance, automação, leads, marketplaces e sites (página 6); redes sociais Essencial, Performance e Domínio (7).
 - Studio: vídeos avulsos e seus nove valores (9), motion e identidade de programas (10), planos Start, Pro e Max (11).

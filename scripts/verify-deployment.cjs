@@ -7,7 +7,8 @@ const root = path.resolve(__dirname, '..');
 const required = [
  'api/audit.js', 'api/leads.js',
  'lib/report.js', 'lib/html-report.js', 'lib/safe-page.js', 'lib/connection-report.js',
- 'public/index.html', 'public/app.js', 'public/styles.css',
+ 'dist/index.html', 'dist/diagnostico.html', 'dist/contato.html', 'dist/cadastro-recebido.html',
+ 'public/funnel/metrics.js','public/funnel/network.js','public/funnel/journeys.js','public/funnel/shell.js','public/styles.css',
  'public/config.js', 'public/assets/logo.svg', 'public/assets/simbolo.svg', 'public/assets/google-g.png',
  'public/catalog-2027.html', 'public/catalog-2027.css', 'public/catalog-2027.js',
  'vercel.json', 'package.json', 'package-lock.json'
@@ -19,8 +20,8 @@ if (missing.length) {
  process.exit(1);
 }
 const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-if (config.framework !== null || config.outputDirectory !== 'public') {
- throw new Error('MIURA: mantenha Framework Other (framework: null) e Output Directory public.');
+if (config.framework !== null || config.outputDirectory !== 'dist') {
+ throw new Error('MIURA: mantenha Framework Other (framework: null) e Output Directory dist.');
 }
 for (const file of required.filter(file => /\.(js|cjs)$/.test(file))) {
  new vm.Script(fs.readFileSync(path.join(root, file), 'utf8'), {filename: file});

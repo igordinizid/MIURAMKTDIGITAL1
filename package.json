@@ -6,9 +6,10 @@
     "node": "22.x"
   },
   "scripts": {
-    "build": "node scripts/sync-frontend.cjs && node scripts/verify-deployment.cjs",
+    "build": "node scripts/funnel/build.cjs && node scripts/verify-deployment.cjs",
     "check": "node --check api/audit.js && node --check api/leads.js && node --check lib/safe-page.js && node --check lib/html-report.js && node --check public/app.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "pretest": "npm run build"
   },
   "dependencies": {
     "cheerio": "1.1.2",

@@ -1,16 +1,8 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const {JSDOM} = require('jsdom');
-
-function setup() {
- const dom = new JSDOM(fs.readFileSync('public/index.html','utf8'), {url:'https://miura.vercel.app/',runScripts:'outside-only',pretendToBeVisual:true});
- const w = dom.window;
- w.matchMedia = () => ({matches:true,addEventListener(){}});
- w.eval(fs.readFileSync('public/catalog-2027.js','utf8'));
- return dom;
-}
+const {load} = require('./funnel-fixture.cjs');
+const setup = () => load('/servicos');
 
 test('front navigation exposes only the selected catalog and supports keyboard wrapping', () => {
  const dom = setup();
